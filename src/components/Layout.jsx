@@ -6,6 +6,7 @@ import {
   Truck,
   BarChart2,
   AlertTriangle,
+  LogOut,
 } from "lucide-react";
 import { useStore } from "../context/StoreContext";
 
@@ -17,8 +18,14 @@ const navItems = [
   { to: "/hisobotlar", label: "Hisobotlar", icon: BarChart2 },
 ];
 
-export default function Layout() {
+export default function Layout({ onLogout }) {
   const { lowStockProducts } = useStore();
+
+  function handleLogout() {
+    if (window.confirm("Tizimdan chiqmoqchimisiz?")) {
+      onLogout();
+    }
+  }
 
   return (
     <div className="app-layout">
@@ -51,8 +58,18 @@ export default function Layout() {
           ))}
         </nav>
 
-        <div className="sidebar-footer">
-          <p>v1.0.0</p>
+        <div className="sidebar-bottom">
+          <div className="sidebar-user">
+            <div className="user-avatar">A</div>
+            <div className="user-info">
+              <p className="user-name">Admin</p>
+              <p className="user-role">Ombor boshqaruvchi</p>
+            </div>
+          </div>
+          <button className="logout-btn" onClick={handleLogout}>
+            <LogOut size={16} />
+            <span>Chiqish</span>
+          </button>
         </div>
       </aside>
 
